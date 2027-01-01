@@ -1,0 +1,46 @@
+# ===================================================================
+# UTrack Model Configuration File (v2.1.0)
+# ===================================================================
+# Run directly from the repository root:
+#   python3 src/UTrack_tracking.py --config configs/config_utrack.yml --year 2024 --month 5 --direction fwd
+#   python3 src/UTrack_tracking.py --config configs/config_utrack.yml --year 2024 --month 5 --direction bwd
+# ===================================================================
+
+domain:
+  global_mask: true
+  singlepoint: false
+  single_point_coords: [45.5, 7.5]  # [Latitude, Longitude]
+  mask_file: "masks/ERA5_land_sea_mask.nc"
+
+tracking:
+  forward_tracking: true            # true = forward, false = backward (overridable via --direction {fwd,bwd})
+  validation_mode: true             # true = validation against ERA5 with initialization period, false = standard tracking
+  domain_filling: false             # true = instantaneous TCW initialization skipping spin-up (only valid when validation_mode is true)
+  tracking_duration_days: 30
+
+physics:
+  start_from_surface: "auto"        # "auto" = true in forward (surface evap), false in backward (vertical q*dp); or explicit true/false
+  use_surface_pressure: true
+  use_mixing: true
+  mixing_timescale: 86400.0         # Vertical mixing timescale in seconds (e.g., 86400 = 24 hours, 3600 = 1 hour)
+  use_vertical_velocity: true       # false = disable resolved 3D vertical velocity (w = 0; skips loading omega)
+  vertical_levels: 25               # 13 (ARCO/WB2), 25 (standard 1000..50 hPa), 37 (full ERA5 1000..1 hPa), or explicit hPa list
+  hydrometeors: false               # true = include 3D cloud liquid & ice water content (CLWC + CIWC) in vertical humidity profile
+
+numerics:
+  parcels_per_mm: 500000
+  dt_hours: 0.25
+  max_parcels: 45000000             # Pre-allocated object pool capacity
+  use_spatial_interpolation: true   # true = 3D trilinear wind interpolation, false = nearest grid cell
+  use_temporal_interpolation: true  # true = linear sub-hourly state interpolation, false = constant hourly state
+
+system:
+  output_dir: "./output"
+  enable_profiling: false           # true = record per-hour component timers and export profiling CSV
+  save_parcel_density: false        # true = export hourly-summed 2D parcel count & (level, lat) vertical density + ERA5 q*dp profile
+  save_hourly_metrics: false        # true = compute exact area-weighted skill metrics every validation hour (TCW, inst & 1h flux -> CSV + 1D NC)
+  save_trajectories: false          # true = export 6-hourly and full-history parcel .parquet files (only valid when singlepoint=true)
+
+era5:
+  source: "google_cloud"            # Options: "google_cloud" (ARCO-ERA5 streaming), "local_zarr"
+  path: null                        # Required only when source is "local_zarr" (e.g., "/path/to/era5_2024.zarr")

@@ -21,6 +21,7 @@ conda-env/
 # ==============================================================================
 *.nc
 *.nc4
+!masks/ERA5_land_sea_mask.nc
 *.zarr/
 *.grib
 *.grb
@@ -29,17 +30,25 @@ conda-env/
 *.hdf5
 *.npy
 *.npz
+*.parquet
 *.tar.gz
 *.zip
 
 # ==============================================================================
-# Model Outputs, Plots & Logs
+# Model Outputs, Plots, Data Downloads & SLURM Logs
 # ==============================================================================
-output/
+output/*
+!output/README.md
 outputs/
 runs/
+log/
+logs/
+data/
+figures/
+tables/
 *.log
 *.out
+*.err
 
 # ==============================================================================
 # Jupyter Notebook Checkpoints & Scratchpads

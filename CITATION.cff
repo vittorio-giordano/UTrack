@@ -1,11 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "UTrack: A Lagrangian Atmospheric Moisture Tracking Model"
-version: 1.0.0
-date-released: 2026-09-10
+version: 2.1.0
+date-released: 2027-01-01
+doi: "10.5281/zenodo.22706884"
 authors:
-  - family-names: "Vittorio"
-    given-names: "Giordano"
+  - family-names: "Giordano"
+    given-names: "Vittorio"
     orcid: "https://orcid.org/0009-0005-5613-8177"
 repository-code: "https://github.com/vittorio-giordano/UTrack"
 license: GPL-3.0-only
